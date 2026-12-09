@@ -1,49 +1,62 @@
 import Character from "../models/character.model.js";
 import User from "../models/user.model.js";
+import dbErrorHandler from "../helpers/dbErrorHandler.js";
 
-const create = async (req, res, next) => {
+const create = async (req, res) => {
   try {
-    const user = await User.findById(req.auth._id).select("name");
-
+    // The authenticated identity comes from the verified Bearer token.
+    const user = await User.findById(req.auth?._id).select("name");
     if (!user) {
-      return res.status(401).json({ error: "User not found" });
+      return res.status(401).json({ error: "Your account could not be verified. Please sign in again." });
     }
 
-    const {
-      name,
-      biography,
-      race,
-      characterClass,
-      portrait,
-      hairColor,
-      skinTone,
-      status,
-      activationDate,
-    } = req.body ?? {};
+    const body = req.body ?? {};
+    const editableFields = [
+      "name", 
+      "biography", 
+      "race", 
+      "characterClass",
+      "portrait", 
+      "hairColor", 
+      "skinTone", 
+      "status", 
+      "activationDate",
+    ];
 
-    const character = await Character.create({
-      name,
-      biography,
-      race,
-      characterClass,
-      portrait,
-      hairColor,
-      skinTone,
-      status,
+    // Reject malformed bodies and ignore all server-controlled properties.
+    if (typeof body !== "object" || Array.isArray(body)) {
+      return res.status(400).json({ error: "A JSON object is required." });
+    }
+
+    const input = {};
+    for (const field of editableFields) {
+      if (Object.prototype.hasOwnProperty.call(body, field)) input[field] = body[field];
+    }
+
+    if (typeof input.activationDate !== "string" || !input.activationDate.trim()) {
+      return res.status(400).json({ error: "Activation date is required." });
+    }
+    const activationDate = new Date(input.activationDate);
+    if (Number.isNaN(activationDate.getTime())) {
+      return res.status(400).json({ error: "Enter a valid activation date." });
+    }
+
+    // Character and history are embedded in one MongoDB document, so they save atomically.
+    const character = new Character({
+      ...input,
       activationDate,
       owner: user._id,
-      history: [
-        {
-          actorUsername: user.name,
-          occurredAt: new Date(),
-          description: "Character created",
-        },
-      ],
+      history: [{
+        actorUsername: user.name,
+        occurredAt: new Date(),
+        description: "Character created",
+      }],
     });
 
+    await character.save();
     return res.status(201).json(character);
   } catch (error) {
-    return next(error);
+    return res.status(400).json({ error: dbErrorHandler.getErrorMessage(error) });
   }
 };
 
