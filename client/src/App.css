@@ -1,42 +1,46 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* Generic Fantasy MMO | Group 3 | App | Student IDs pending confirmation */
+/* Account forms and character cards */
+.panel {
+  background: #151f2e;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #46576e;
+  border-radius: 1rem;
 }
-
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.narrow { max-width: 32rem; margin: auto; }
+.narrow label, .narrow input, .narrow textarea, .narrow select {
+  display: block;
+  width: 100%;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.narrow label { margin: 1rem 0; }
+.narrow input, .narrow textarea, .narrow select {
+  background: #0e1621;
+  color: white;
+  padding: .65rem;
+  margin-top: .3rem;
+  border: 1px solid #748499;
+  border-radius: .4rem;
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.panel button {
+  color: #161d28;
+  background: #efcb83;
+  border: none;
+  border-radius: .4rem;
+  padding: .65rem 1rem;
+  font-weight: 600;
 }
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.panel button:hover { background: #ffe3aa; }
+.panel button:disabled { opacity: .55; }
+[role="alert"] { color: #ffb6b1; }
+[role="status"] { color: #ace6cd; }
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
+.roster article { min-width: 0; }
+.portrait { width: 9rem; max-width: 100%; border-radius: .75rem; margin-bottom: 1rem; }
+.biography { white-space: pre-wrap; }
+.badge { background: #354965; text-transform: capitalize; }
+.badge.active { background: #20634b; }
+.badge.scheduled { background: #745219; }
+.badge.retired { background: #75434a; }
