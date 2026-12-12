@@ -1,33 +1,22 @@
-# Generic Fantasy MMO
+# Generic Fantasy MMO | COMP229 Group 3
 
-COMP229 · Group 3 · Part 2
+The Express API stores accounts, characters and history in MongoDB. In the shared repository, the React client is in client/. In the separate submission archives, run each application from its own extracted folder.
 
-A character manager built with React, Node.js, Express and MongoDB. Visitors can browse active characters. Signed-in users can manage their profiles, create, edit and retire their own characters, and view character history.
+## Run the API
 
-## Run locally
+1. Install Node.js LTS and start MongoDB locally or use an Atlas database.
+2. Run `npm ci` beside server.js. Copy .env.example to .env if you have no local settings.
+3. Set JWT_SECRET to a private random value. Use the default local MONGODB_URI or replace it with the Atlas connection string. Keep .env private.
+4. Run `npm start`. Open http://localhost:3000/ and check http://localhost:3000/api/characters for a JSON list.
 
-Install Node.js with npm and start MongoDB locally, or use MongoDB Atlas. Open two terminals in the project root.
+## Run the website
 
-### 1. Backend
+In a second terminal open the frontend folder, run `npm ci` and `npm run dev`, then open the Vite URL. Register, sign in, create an active character with a past date and check the directory. Retirement removes it from public view and preserves its history.
 
-Run `npm ci`. If you don't have a root `.env` file, copy `.env.example` to `.env`.
+## Deployment
 
-Set `JWT_SECRET` to a private random value. If you use Atlas, set `MONGODB_URI` to your connection string. Keep `.env` out of Git.
+Deploy the backend from the repository root with npm ci and npm start. Configure MONGODB_URI, JWT_SECRET, NODE_ENV=production and FRONTEND_URL using the exact HTTPS frontend origin without a trailing slash. Use the host's PORT. The build, preview and lint scripts in the root package target the client in the combined repository only.
 
-Run `npm start` and check [the API](http://localhost:3000/). Leave this terminal running.
+## Development credits
 
-### 2. Frontend
-
-In the second terminal, run
-
-```sh
-cd client
-npm ci
-npm run dev
-```
-
-Open [the app](http://localhost:5173/) or use the address Vite prints. If the API runs elsewhere, set `VITE_API_URL` in `client/.env` and restart Vite.
-
-## Quick test
-
-Register and sign in. Create an active character with a past activation date and check the directory. Retire it under **My Characters**. It should disappear from the directory but remain in your dashboard with its history.
+Group 3 used the supplied Part 1 project and the React/Vite starter. OpenAI Codex (https://openai.com/codex/) assisted with implementation, integration, documentation and local testing, including the account and character pages, API integration and release changes. Dependency names and versions are recorded in the package files.
