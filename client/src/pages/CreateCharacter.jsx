@@ -9,7 +9,7 @@ import {
   CHARACTER_SKIN_TONES,
   CHARACTER_STATUSES,
 } from "../constants/characterFields.js";
-import "./CreateCharacter.css";
+import "../styles/CreateCharacter.css";
 
 function CreateCharacter() {
   const [form, setForm] = useState(CHARACTER_DEFAULTS);

@@ -7,7 +7,7 @@ import Signin from "./pages/Signin.jsx";
 import Signup from "./pages/Signup.jsx";
 import Profile from "./pages/Profile.jsx";
 import CreateCharacter from "./pages/CreateCharacter.jsx";
-import "./App.css";
+import "./styles/App.css";
 
 // Discover the other teams' pages as their commits arrive.
 const pages = import.meta.glob("./pages/*.jsx", { eager: true });
