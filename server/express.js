@@ -1,3 +1,6 @@
+// Generic Fantasy MMO | Group 3 | Configure middleware and mount API routes.
+// Student IDs (members 1-5): pending team confirmation
+import config from "../config/config.js";
 import express from "express";
 import cookieParser from "cookie-parser";
 import compress from "compression";
@@ -12,7 +15,12 @@ import dbErrorHandler from "./helpers/dbErrorHandler.js";
 
 const app = express();
 
-app.use(cors());
+// Only the configured frontend can read production responses in a browser.
+app.use(cors({
+  origin: config.env === "production" ? process.env.FRONTEND_URL || false : "*",
+  methods: ["GET", "POST", "PUT", "PATCH", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+}));
 app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
