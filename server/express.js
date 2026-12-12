@@ -6,6 +6,9 @@ import helmet from "helmet";
 import userRoutes from "./routes/user.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import characterCreateRoutes from "./routes/character-create.routes.js";
+import characterPublicRoutes from "./routes/character-public.routes.js";
+import characterManageRoutes from "./routes/character-manage.routes.js";
+import dbErrorHandler from "./helpers/dbErrorHandler.js";
 
 const app = express();
 
@@ -19,6 +22,8 @@ app.use(compress());
 app.use("/", userRoutes);
 app.use("/", authRoutes);
 app.use("/", characterCreateRoutes);
+app.use("/", characterPublicRoutes);
+app.use("/", characterManageRoutes);
 
 // Handle errors after all routes.
 app.use((err, req, res, next) => {
@@ -32,7 +37,12 @@ app.use((err, req, res, next) => {
     });
   }
 
-  console.error(err.message);
+  if (err.name === "ValidationError") {
+    return res.status(400).json({ error: dbErrorHandler.getErrorMessage(err) });
+  }
+  if (err.name === "VersionError") {
+    return res.status(409).json({ error: "Character changed. Reload it and try again." });
+  }
 
   return res.status(400).json({
     error: "The request could not be completed",
