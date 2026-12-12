@@ -1,47 +1,61 @@
 import mongoose from "mongoose";
 
-const historyEntrySchema = new mongoose.Schema({
-  actorUsername: { type: String, required: true },
-  occurredAt: { type: Date, required: true },
-  description: { type: String, required: true },
-});
+const historyEntrySchema = new mongoose.Schema(
+  {
+    actorUsername: { type: String, required: true, trim: true },
+    occurredAt: { type: Date, required: true },
+    description: { type: String, required: true, trim: true },
+  },
+  { _id: false },
+);
 
 const characterSchema = new mongoose.Schema(
   {
-    name: { type: String, trim: true, required: true, maxlength: 40 },
-    biography: { type: String, trim: true, required: true, maxlength: 1000 },
+    name: {
+      type: String, trim: true,
+      required: [true, "Character name is required"],
+      maxlength: [40, "Character name cannot exceed 40 characters"]
+    },
+    biography: {
+      type: String, trim: true,
+      required: [true, "Biography is required"],
+      maxlength: [1000, "Biography cannot exceed 1000 characters"]
+    },
     race: {
       type: String,
       enum: ["Human", "Elf", "Dwarf", "Orc"],
-      required: true,
+      required: [true, "Choose a valid race"]
     },
     characterClass: {
       type: String,
       enum: ["Warrior", "Mage", "Rogue", "Cleric"],
-      required: true,
+      required: [true, "Choose a valid class"]
     },
     portrait: {
       type: String,
       enum: ["portrait1.png", "portrait2.png"],
-      default: "portrait1.png",
+      default: "portrait1.png"
     },
     hairColor: {
       type: String,
       enum: ["black", "brown", "blonde"],
-      default: "brown",
+      default: "brown"
     },
     skinTone: {
       type: String,
       enum: ["light", "medium", "dark"],
-      default: "medium",
+      default: "medium"
     },
     status: {
       type: String,
       enum: ["draft", "active", "retired"],
-      default: "draft",
+      default: "draft"
     },
-    activationDate: { type: Date, required: true },
-    owner: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    activationDate: {
+      type: Date,
+      required: [true, "Activation date is required"]
+    },
+    owner: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, immutable: true },
     history: { type: [historyEntrySchema], default: [] },
   },
   { timestamps: true, optimisticConcurrency: true },
