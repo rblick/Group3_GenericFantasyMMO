@@ -1,3 +1,4 @@
+// Generic Fantasy MMO | Group 3 | user.model | Student IDs pending confirmation
 import mongoose from "mongoose";
 import crypto from "node:crypto";
 
@@ -14,7 +15,7 @@ const UserSchema = new mongoose.Schema({
     lowercase: true,
     required: "Email is required",
     unique: true,
-    match: [/.+\@.+\..+/, "Please enter a valid email address"],
+    match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email address"],
   },
   created: {
     type: Date,
@@ -34,7 +35,7 @@ const UserSchema = new mongoose.Schema({
 UserSchema.virtual("password")
   .set(function (password) {
     this._password = password;
-    if (password) {
+    if (typeof password === "string" && password.length) {
       this.salt = this.makeSalt();
       this.hashed_password = this.encryptPassword(password);
     }
