@@ -1,3 +1,4 @@
+// Generic Fantasy MMO | Group 3 | character-manage.controller | Student IDs pending confirmation
 // MMORPG Character Manager | Group 3 | Owner-only character management.
 import mongoose from "mongoose";
 import Character from "../models/character.model.js";
@@ -45,7 +46,11 @@ const update = async (req, res) => {
     if (typeof value !== "string") {
       return res.status(400).json({ error: field + " must be a string" });
     }
-    if (field === "activationDate" && Number.isNaN(Date.parse(value))) {
+    // Reject impossible calendar dates that JavaScript rolls into the next month.
+    if (field === "activationDate" && (
+      Number.isNaN(Date.parse(value)) ||
+      new Date(value.slice(0, 10) + "T00:00:00Z").toJSON()?.slice(0, 10) !== value.slice(0, 10)
+    )) {
       return res.status(400).json({ error: "Invalid activation date" });
     }
     character[field] = value;
