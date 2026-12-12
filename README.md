@@ -1,15 +1,33 @@
-# Generic Fantasy MMO · API
+# Generic Fantasy MMO
 
-Use a current Node LTS release and npm. Run npm ci from the backend root. Copy .env.example to .env if you do not already have one. Set MONGODB_URI for a running local MongoDB or Atlas database and JWT_SECRET to a private random value. Generate a key locally with node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))". Keep .env out of Git.
+COMP229 · Group 3 · Part 2
 
-Run npm start or npm run dev. Check http://localhost:3000/ and GET /api/characters. An empty public list is valid. Start the client separately using client/README.md in the shared repository.
+A character manager built with React, Node.js, Express and MongoDB. Visitors can browse active characters. Signed-in users can manage their profiles, create, edit and retire their own characters, and view character history.
 
-For Render use the root, npm ci and npm start. Set NODE_ENV=production, MONGODB_URI, JWT_SECRET and FRONTEND_URL to the appropriate values. FRONTEND_URL must be the deployed frontend origin without a trailing slash. Let the host set PORT and allow database access from the API host.
+## Run locally
 
-POST /api/users registers a user. POST /auth/signin returns a token and the user's _id, name and email. Protected endpoints require Authorization with Bearer followed by the token. GET /auth/signout clears the cookie. The client removes the tab session. Issued tokens remain valid for up to one hour.
+Install Node.js with npm and start MongoDB locally, or use MongoDB Atlas. Open two terminals in the project root.
 
-The public directory and public detail expose only active characters whose activation date has arrived. Owners manage their characters privately. Any signed-in account may read history.
+### 1. Backend
 
-## Release check
+Run `npm ci`. If you don't have a root `.env` file, copy `.env.example` to `.env`.
 
-Package backend source separately with server/, config/, server.js, package files, .env.example and this README. Preserve relative paths. Package client/ contents separately. Exclude .env, node_modules, .git, .history, dist and caches from both. Test fresh extractions before submitting. Supply frontend and backend GitHub links and both live URLs alongside the two source ZIPs.
+Set `JWT_SECRET` to a private random value. If you use Atlas, set `MONGODB_URI` to your connection string. Keep `.env` out of Git.
+
+Run `npm start` and check [the API](http://localhost:3000/). Leave this terminal running.
+
+### 2. Frontend
+
+In the second terminal, run
+
+```sh
+cd client
+npm ci
+npm run dev
+```
+
+Open [the app](http://localhost:5173/) or use the address Vite prints. If the API runs elsewhere, set `VITE_API_URL` in `client/.env` and restart Vite.
+
+## Quick test
+
+Register and sign in. Create an active character with a past activation date and check the directory. Retire it under **My Characters**. It should disappear from the directory but remain in your dashboard with its history.
