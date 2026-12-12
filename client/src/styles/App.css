@@ -3,49 +3,91 @@
   Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
   Style forms, character cards and status badges.
 */
-/* Account forms and character cards */
-.panel {
-  background: #151f2e;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid #46576e;
-  border-radius: 1rem;
-}
-.narrow { max-width: 32rem; margin: auto; }
-.narrow label, .narrow input, .narrow textarea, .narrow select {
+/* Account and edit forms */
+.narrow { max-width: 26rem; margin-inline: auto; }
+.narrow label, .field {
   display: block;
   width: 100%;
-}
-.narrow label { margin: 1rem 0; }
-.narrow input, .narrow textarea, .narrow select {
-  background: #0e1621;
-  color: white;
-  padding: .65rem;
-  margin-top: .3rem;
-  border: 1px solid #748499;
-  border-radius: .4rem;
-}
-.panel button {
-  color: #161d28;
-  background: #efcb83;
-  border: none;
-  border-radius: .4rem;
-  padding: .65rem 1rem;
+  font-size: .9rem;
   font-weight: 600;
 }
-.panel button:hover { background: #ffe3aa; }
-.panel button:disabled { opacity: .55; }
-[role="alert"] { color: #ffb6b1; }
-[role="status"] { color: #ace6cd; }
-/* Cards wrap to a single column on narrow screens. */
+.narrow label { margin-bottom: 1.2rem; }
+input:not([type="radio"]), select, textarea {
+  display: block;
+  width: 100%;
+  background: white;
+  color: black;
+  font: 400 1rem/1.5 Arial, sans-serif;
+  padding: .65rem .75rem;
+  border: 1px solid #888;
+  border-radius: 2px;
+  margin-top: .4rem;
+}
+textarea { resize: vertical; }
+.narrow p, .field small, .character-heading p, time { color: #555; font-size: .9rem; }
+.narrow p:has(label) { margin: 0; color: inherit; }
+main button {
+  padding: .75rem 1.25rem;
+  background: #111;
+  color: white;
+  border: 1px solid #111;
+  border-radius: 2px;
+  font-weight: 500;
+  min-height: 44px;
+}
+main button:hover:not(:disabled) { background: #383838; color: white; }
+main button:disabled { cursor: not-allowed; opacity: .5; }
+.narrow button:only-child, .narrow button:last-child { width: 100%; }
+[role="alert"], [role="status"] {
+  background: #f4f4f4;
+  border-left: 3px solid black;
+  padding: .85rem;
+  margin-block: 1rem;
+}
+[role="alert"] { font-weight: bold; }
+
+/* Portraits stay monochrome without modifying the original artwork. */
+.portrait, .portrait-option img {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.portrait { display: block; margin: 0 auto 1.25rem; }
 .roster {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
 }
-.roster article { min-width: 0; }
-.portrait { width: 9rem; max-width: 100%; border-radius: .75rem; margin-bottom: 1rem; }
-.biography { white-space: pre-wrap; }
-.badge { background: #354965; text-transform: capitalize; }
-.badge.active { background: #20634b; }
-.badge.scheduled { background: #745219; }
-.badge.retired { background: #75434a; }
+.roster article {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px solid #ccc;
+  min-width: 0;
+}
+.roster h2 a { text-decoration: none; }
+.roster h2 a:hover { text-decoration: underline; }
+.roster p { color: #555; margin-bottom: .6rem; }
+.roster p:last-child { margin: 0; }
+.roster .d-flex { justify-content: center; margin-top: 1.25rem; }
+.roster button, .secondary-button { color: #111; background: white; }
+.roster button { padding: .4rem .9rem; }
+.badge {
+  color: #222;
+  border: 1px solid #888;
+  border-radius: 2px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.badge.active { background: black; color: white; border-color: black; }
+.badge.scheduled { border-style: dashed; }
+.badge.retired { background: #eee; }
+main > h1 + p { text-align: center; }
+
+/* Public details and history */
+main.panel:not(.narrow), main ol { max-width: 42rem; margin: auto; }
+main.panel:not(.narrow) { text-align: center; }
+.biography { white-space: pre-wrap; margin-bottom: 2rem; }
+main ol li { border-top: 1px solid #aaa; padding: 1.25rem 0; }

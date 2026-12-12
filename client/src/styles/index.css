@@ -5,18 +5,58 @@
 */
 @import "bootstrap/dist/css/bootstrap.min.css";
 
-/* Shared colours and typography */
+/* Paper, ink and fine rules shared by every page. */
 body {
-  min-height: 100vh;
-  background: radial-gradient(ellipse at top, #28394f, #101722 75%);
-  color: #f5f0e7;
+  background: white;
+  color: #111;
+  font-family: Arial, sans-serif;
   overflow-wrap: anywhere;
+  accent-color: black;
 }
-h1, h2, .navbar-brand { font-family: Georgia, serif; }
-h1 { margin-bottom: 1.5rem; }
-a, .navbar .navbar-brand, .navbar .nav-link.active { color: #efcb83; }
-a:hover, .navbar .navbar-brand:hover { color: #fff2d7; }
-/* Navigation and active links */
-.navbar { background: #101722; border-bottom: 1px solid #445267; }
-.navbar .nav-link { color: #d2dbe5; }
-.navbar .nav-link:hover { color: white; }
+.container { max-width: 1100px; padding-inline: 1.25rem; }
+.content { padding-block: clamp(2rem, 5vw, 3.5rem); }
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: .015em;
+}
+h1, .narrow h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  text-align: center;
+}
+h2 { font-size: 1.6rem; }
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { color: #555; }
+:focus-visible { outline: 2px solid black; outline-offset: 4px; }
+
+/* The supplied logo is also the home link. */
+.navbar { padding: 0; }
+.navbar-brand { margin: 0; padding: .35rem 0 .65rem; }
+.navbar-brand img { display: block; width: min(280px, 62vw); }
+.navbar .nav-link {
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #333;
+  padding-block: 1rem;
+  text-align: center;
+}
+.navbar .nav-link.active, .navbar .nav-link:hover {
+  color: black;
+  text-decoration: underline;
+  text-underline-offset: .45em;
+}
+.navbar-toggler { border: 0; padding: .6rem; }
+.navbar-toggler-icon { width: 1.2em; height: 1.2em; }
+.navbar-collapse { border-top: 1px solid #111; border-bottom: 1px solid #ccc; }
+@media (min-width: 992px) {
+  .navbar > .container { flex-direction: column; }
+  .navbar-collapse { width: 100%; justify-content: center; }
+  .navbar-nav { gap: 2rem; }
+}
+@media (max-width: 991px) {
+  .navbar { border-bottom: 1px solid #aaa; }
+  .navbar-collapse { border-bottom: 0; }
+  .navbar .nav-link { padding-block: .8rem; }
+}

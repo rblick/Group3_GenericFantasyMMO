@@ -23,15 +23,17 @@ function Navigation() {
   const session = useSession();
   const [open, setOpen] = useState(false);
   return (
-    <nav className="navbar navbar-expand-lg" data-bs-theme="dark" aria-label="Main">
+    <nav className="navbar navbar-expand-lg" aria-label="Main">
       <div className="container">
-        <NavLink className="navbar-brand" to="/characters" onClick={() => setOpen(false)}>Generic Fantasy MMO</NavLink>
+        <NavLink className="navbar-brand" to="/characters" onClick={() => setOpen(false)}>
+          <img src="/images/generic-fantasy.png" alt="Generic Fantasy MMO" />
+        </NavLink>
         <button className="navbar-toggler" aria-label="Toggle menu" aria-expanded={open}
           aria-controls="menu" onClick={() => setOpen(!open)}>
           <span className="navbar-toggler-icon" />
         </button>
         <div id="menu" className={"collapse navbar-collapse" + (open ? " show" : "")}>
-          <div className="navbar-nav ms-auto" onClick={() => setOpen(false)}>
+          <div className="navbar-nav" onClick={() => setOpen(false)}>
             <NavLink className="nav-link" to="/characters" end>Directory</NavLink>
             {session ? <>
               <NavLink className="nav-link" to="/my-characters">My Characters</NavLink>
@@ -58,7 +60,7 @@ export default function App() {
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Navigation />
-      <div className="container py-5">
+      <div className="container content">
         <Routes>
           <Route path="/" element={<Navigate to="/characters" replace />} />
           <Route path="/characters" element={<Directory />} />
