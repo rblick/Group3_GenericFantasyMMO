@@ -1,5 +1,8 @@
-// Generic Fantasy MMO | Group 3 | Authenticate before loading private profiles.
-// Student IDs (members 1-5): pending team confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Route registration and protect profile access.
+*/
 import express from "express";
 import userCtrl from "../controllers/user.controller.js";
 import authCtrl from "../controllers/auth.controller.js";

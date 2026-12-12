@@ -1,5 +1,8 @@
-// Generic Fantasy MMO | Group 3 | Share the current tab session with React.
-// Student IDs (members 1-5): pending team confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Keep tab storage and React navigation in sync.
+*/
 import { useSyncExternalStore } from "react";
 
 // Notify navigation and protected pages whenever the session changes.

@@ -1,4 +1,8 @@
-/* Generic Fantasy MMO | Group 3 | App | Student IDs pending confirmation */
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Style forms, character cards and status badges.
+*/
 /* Account forms and character cards */
 .panel {
   background: #151f2e;
@@ -32,6 +36,7 @@
 .panel button:disabled { opacity: .55; }
 [role="alert"] { color: #ffb6b1; }
 [role="status"] { color: #ace6cd; }
+/* Cards wrap to a single column on narrow screens. */
 .roster {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));

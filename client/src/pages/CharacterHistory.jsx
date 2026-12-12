@@ -1,4 +1,8 @@
-// Generic Fantasy MMO | Group 3 | CharacterHistory | Student IDs pending confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Display the signed-in activity timeline.
+*/
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { apiRequest } from "../helpers/api-helper.js";

@@ -1,4 +1,8 @@
-// Generic Fantasy MMO | Group 3 | EditCharacter | Student IDs pending confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Load and update the owner's character.
+*/
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { apiRequest } from "../helpers/api-helper.js";
@@ -47,6 +51,7 @@ export default function EditCharacter() {
     setForm({ ...form, [event.target.name]: event.target.value });
   }
 
+  // Match the UTC date format used on the creation page.
   async function save(event) {
     event.preventDefault();
     setSaving(true);

@@ -1,5 +1,8 @@
-// Generic Fantasy MMO | Group 3 | Send JSON requests and handle authentication failures.
-// Student IDs (members 1-5): pending team confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Send JSON requests and clear expired sessions.
+*/
 import { clearSession, getSession } from "./auth.js";
 
 const baseUrl = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/$/, "");

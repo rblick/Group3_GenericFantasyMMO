@@ -1,4 +1,8 @@
-// Generic Fantasy MMO | Group 3 | user.model | Student IDs pending confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Validate account details and hash passwords with scrypt.
+*/
 import mongoose from "mongoose";
 import crypto from "node:crypto";
 
@@ -32,6 +36,7 @@ const UserSchema = new mongoose.Schema({
   salt: String,
 });
 
+// Only the derived hash and salt are stored in MongoDB.
 UserSchema.virtual("password")
   .set(function (password) {
     this._password = password;

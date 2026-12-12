@@ -1,4 +1,8 @@
-// MMORPG Character Manager | Group 3 | Audit history for signed-in users.
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Return the character timeline in reverse chronological order.
+*/
 import mongoose from "mongoose";
 import Character from "../models/character.model.js";
 

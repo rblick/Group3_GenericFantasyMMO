@@ -1,4 +1,8 @@
-// Generic Fantasy MMO | Group 3 | Signup | Student IDs pending confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Register an account and return to sign-in.
+*/
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api.js";

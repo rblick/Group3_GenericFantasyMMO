@@ -1,3 +1,8 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Arrange character fields and portrait choices on desktop and mobile.
+*/
 .character-page {
   min-height: 100vh;
   padding: 36px 18px;
@@ -108,6 +113,7 @@
   font-weight: 400;
 }
 
+/* Portrait selection and focus states */
 .portrait-options {
   display: flex;
   flex-wrap: wrap;
@@ -203,6 +209,7 @@
   color: #f4eee3;
 }
 
+/* Stack fields and actions on phones. */
 @media (max-width: 620px) {
   .character-page {
     padding: 14px 10px;

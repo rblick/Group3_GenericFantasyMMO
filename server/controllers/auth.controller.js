@@ -1,3 +1,8 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Check credentials, issue tokens and enforce profile access.
+*/
 import User from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import { expressjwt } from "express-jwt";
@@ -53,6 +58,7 @@ const signout = (req, res) => {
   return res.status(200).json({ message: "Signed out" });
 };
 
+// Verified token claims become req.auth for protected routes.
 const requireSignin = expressjwt({
   secret: config.jwtSecret,
   algorithms: ["HS256"],

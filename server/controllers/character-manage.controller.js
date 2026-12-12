@@ -1,5 +1,8 @@
-// Generic Fantasy MMO | Group 3 | character-manage.controller | Student IDs pending confirmation
-// MMORPG Character Manager | Group 3 | Owner-only character management.
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Enforce ownership for changes and retirement.
+*/
 import mongoose from "mongoose";
 import Character from "../models/character.model.js";
 import User from "../models/user.model.js";
@@ -28,6 +31,7 @@ const loadOwned = async (req, res, next) => {
 
 const read = (req, res) => res.json(req.character);
 
+// Save the edit and audit entry together using the stored account name.
 const saveChange = async (req, res, description) => {
   const user = await User.findById(req.auth._id).select("name");
   if (!user) return res.status(401).json({ error: "User not found" });

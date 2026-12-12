@@ -1,3 +1,8 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Legacy asset redirects, unused by the React client.
+*/
 import express from "express";
 //const express = require("express");
 const router = express.Router();

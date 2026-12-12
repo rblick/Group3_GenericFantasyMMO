@@ -1,5 +1,8 @@
-// Generic Fantasy MMO | Group 3 | Configure middleware and mount API routes.
-// Student IDs (members 1-5): pending team confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Configure CORS, parse requests and mount API routes.
+*/
 import config from "../config/config.js";
 import express from "express";
 import cookieParser from "cookie-parser";

@@ -1,3 +1,8 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Send authenticated character requests and handle expired tokens.
+*/
 const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/$/, "");
 
 export class ApiError extends Error {
@@ -21,6 +26,7 @@ export function readSession() {
   }
 }
 
+// This helper accepts a serialized body from the character forms.
 export async function apiRequest(path, options = {}) {
   const session = readSession();
   if (!session) {

@@ -1,7 +1,13 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Register accounts and return safe profile fields.
+*/
 import mongoose from "mongoose";
 import User from "../models/user.model.js";
 import dbErrorHandler from "../helpers/dbErrorHandler.js";
 
+// Exclude password hashes and salts from all profile responses.
 const safeProfile = (user) => ({
   _id: user._id,
   name: user.name,

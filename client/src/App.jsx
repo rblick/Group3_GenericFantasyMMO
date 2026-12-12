@@ -1,4 +1,8 @@
-// Generic Fantasy MMO | Group 3 | App | Student IDs pending confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Map public and protected pages and display navigation.
+*/
 import { useState } from "react";
 import { BrowserRouter, NavLink, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { useSession } from "./auth.js";
@@ -14,6 +18,7 @@ import EditCharacter from "./pages/EditCharacter.jsx";
 import CharacterHistory from "./pages/CharacterHistory.jsx";
 import "./styles/App.css";
 
+// Collapse the mobile menu after a selection.
 function Navigation() {
   const session = useSession();
   const [open, setOpen] = useState(false);

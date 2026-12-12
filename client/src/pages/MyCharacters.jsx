@@ -1,4 +1,8 @@
-// Generic Fantasy MMO | Group 3 | MyCharacters | Student IDs pending confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Manage owned characters and confirm retirement.
+*/
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../helpers/api-helper.js";
@@ -16,6 +20,7 @@ export default function MyCharacters() {
   const [error, setError] = useState("");
   const [pending, setPending] = useState("");
 
+  // The private list includes drafts and retired characters.
   useEffect(() => {
     let current = true;
     apiRequest("/api/characters/mine")

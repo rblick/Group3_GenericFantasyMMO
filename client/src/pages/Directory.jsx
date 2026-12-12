@@ -1,4 +1,8 @@
-// Generic Fantasy MMO | Group 3 | Directory | Student IDs pending confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  List publicly visible characters.
+*/
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api.js";

@@ -1,3 +1,8 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Connect to MongoDB before accepting HTTP requests.
+*/
 import config from "./config/config.js";
 import app from "./server/express.js";
 import mongoose from "mongoose";

@@ -1,3 +1,8 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Create a character with a UTC activation date.
+*/
 import { useEffect, useState } from "react";
 import { apiRequest, readSession } from "../helpers/api-helper.js";
 import {
@@ -22,6 +27,7 @@ function CreateCharacter() {
     if (!readSession()) window.location.assign("/signin");
   }, []);
 
+  // Clear feedback when the player changes a field.
   const updateField = (event) => {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));

@@ -1,4 +1,8 @@
-// Generic Fantasy MMO | Group 3 | Profile | Student IDs pending confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Edit the signed-in account and refresh session details.
+*/
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import { saveSession, useSession } from "../auth.js";
@@ -12,6 +16,7 @@ export default function Profile() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+  // Ignore late profile responses after navigating away.
   useEffect(() => {
     let current = true;
     api(path, { auth: true })

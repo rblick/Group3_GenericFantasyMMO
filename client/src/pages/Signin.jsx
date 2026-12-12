@@ -1,5 +1,8 @@
-// Generic Fantasy MMO | Group 3 | Sign in with an existing account.
-// Student IDs (members 1-5): pending team confirmation
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Authenticate an existing account.
+*/
 import { useState } from "react";
 import { api } from "../api.js";
 import { saveSession } from "../auth.js";

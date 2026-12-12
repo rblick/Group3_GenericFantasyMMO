@@ -1,3 +1,8 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Load API port, signing key and database settings.
+*/
 import "dotenv/config";
 
 if (!process.env.JWT_SECRET) throw new Error("Set JWT_SECRET before starting the API.");

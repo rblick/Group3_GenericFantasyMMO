@@ -1,5 +1,11 @@
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Define character fields, ownership and embedded history.
+*/
 import mongoose from "mongoose";
 
+// Embed events so a record and its history can be saved together.
 const historyEntrySchema = new mongoose.Schema(
   {
     actorUsername: { type: String, required: true, trim: true },

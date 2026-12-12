@@ -1,4 +1,8 @@
-/* Generic Fantasy MMO | Group 3 | index | Student IDs pending confirmation */
+/*
+  Generic Fantasy MMO | COMP229 Group 3
+  Student IDs: 300808673, 301542825, 301581186, 301454666, 301522695
+  Load Bootstrap and define the shared colour palette.
+*/
 @import "bootstrap/dist/css/bootstrap.min.css";
 
 /* Shared colours and typography */
@@ -12,6 +16,7 @@ h1, h2, .navbar-brand { font-family: Georgia, serif; }
 h1 { margin-bottom: 1.5rem; }
 a, .navbar .navbar-brand, .navbar .nav-link.active { color: #efcb83; }
 a:hover, .navbar .navbar-brand:hover { color: #fff2d7; }
+/* Navigation and active links */
 .navbar { background: #101722; border-bottom: 1px solid #445267; }
 .navbar .nav-link { color: #d2dbe5; }
 .navbar .nav-link:hover { color: white; }
