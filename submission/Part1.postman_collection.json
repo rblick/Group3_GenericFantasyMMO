@@ -1,0 +1,1371 @@
+{
+  "info": {
+    "name": "MMORPG Character Manager – Part 1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "run",
+      "value": ""
+    },
+    {
+      "key": "emailA",
+      "value": ""
+    },
+    {
+      "key": "emailB",
+      "value": ""
+    },
+    {
+      "key": "tokenA",
+      "value": ""
+    },
+    {
+      "key": "tokenB",
+      "value": ""
+    },
+    {
+      "key": "userA",
+      "value": ""
+    },
+    {
+      "key": "userB",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "API welcome",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const run = Date.now().toString(36);",
+              "pm.collectionVariables.set(\"run\", run);",
+              "for (const suffix of [\"A\", \"B\"]) pm.collectionVariables.set(\"email\" + suffix, \"demo\" + suffix + run + \"@example.test\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"API welcome\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register A",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"DemoA{{run}}\",\n  \"email\": \"{{emailA}}\",\n  \"password\": \"SamplePass123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Register A\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 201, \"Expected HTTP 201, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in A",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/signin",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"SamplePass123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sign in A\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(!!data.token && !!data.user._id, \"Missing token or user\"); set(\"tokenA\", data.token); set(\"userA\", data.user._id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Register B",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"DemoB{{run}}\",\n  \"email\": \"{{emailB}}\",\n  \"password\": \"SamplePass123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Register B\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 201, \"Expected HTTP 201, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in B",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/signin",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{emailB}}\",\n  \"password\": \"SamplePass123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sign in B\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(!!data.token && !!data.user._id, \"Missing token or user\"); set(\"tokenB\", data.token); set(\"userB\", data.user._id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read own profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/users/{{userA}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read own profile\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.email === get(\"emailA\").toLowerCase() && !(\"salt\" in data), \"Unexpected profile\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update own profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/users/{{userA}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Mage{{run}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Update own profile\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.name === \"Mage\" + get(\"run\"), \"Name did not change\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Other profile is private",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenB}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/users/{{userA}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Other profile is private\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 403, \"Expected HTTP 403, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create active character",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ari\",\n  \"biography\": \"An apprentice mage.\",\n  \"characterClass\": \"Mage\",\n  \"race\": \"Elf\",\n  \"status\": \"active\",\n  \"activationDate\": \"2020-01-01T00:00:00.000Z\",\n  \"owner\": \"{{userB}}\",\n  \"history\": []\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Create active character\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 201, \"Expected HTTP 201, got \" + pm.response.code);",
+              "  check(data.owner === get(\"userA\") && data.history.length === 1, \"Wrong owner or initial history\"); set(\"id\",data._id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Browse directory",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Browse directory\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.some(c => c._id === get(\"id\")), \"Missing character\"); check(data.every(c => Object.keys(c).every(k => [\"_id\",\"name\",\"biography\",\"race\",\"characterClass\",\"portrait\",\"hairColor\",\"skinTone\",\"status\",\"activationDate\"].includes(k))), \"Unexpected public field\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read public detail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/public/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read public detail\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  const c=data; check(Object.keys(c).every(k => [\"_id\",\"name\",\"biography\",\"race\",\"characterClass\",\"portrait\",\"hairColor\",\"skinTone\",\"status\",\"activationDate\"].includes(k)) && c.biography === \"An apprentice mage.\", \"Unexpected public detail\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List owned characters",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/mine"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"List owned characters\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.some(c => c._id === get(\"id\")), \"Missing character\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read owned character",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read owned character\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data._id === get(\"id\"), \"Wrong character\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List second owner's characters",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenB}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/mine"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"List second owner's characters\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(!data.some(c => c._id === get(\"id\")), \"Character should be hidden\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Other account denied GET",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenB}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Other account denied GET\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 404, \"Expected HTTP 404, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login required GET",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login required GET\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 401, \"Expected HTTP 401, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Other account denied PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenB}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"biography\": \"Changed\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Other account denied PUT\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 404, \"Expected HTTP 404, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login required PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"biography\": \"Changed\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login required PUT\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 401, \"Expected HTTP 401, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Other account denied PATCH",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenB}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}/retire"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Other account denied PATCH\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 404, \"Expected HTTP 404, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login required PATCH",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/{{id}}/retire"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login required PATCH\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 401, \"Expected HTTP 401, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/public/bad-id"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Reject invalid ID\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 400, \"Expected HTTP 400, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid date",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"activationDate\": \"invalid\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Reject invalid date\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 400, \"Expected HTTP 400, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid class",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"characterClass\": \"Pilot\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Reject invalid class\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 400, \"Expected HTTP 400, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edit biography and draft status",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"biography\": \"A travelling mage.\",\n  \"status\": \"draft\",\n  \"owner\": \"{{userB}}\",\n  \"history\": []\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Edit biography and draft status\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.owner === get(\"userA\") && data.history.length === 2 && data.biography === \"A travelling mage.\", \"Edit failed\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read private draft",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read private draft\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.status === \"draft\", \"Expected draft\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Draft hidden from list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Draft hidden from list\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(!data.some(c => c._id === get(\"id\")), \"Character should be hidden\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Draft hidden from detail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/public/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Draft hidden from detail\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 404, \"Expected HTTP 404, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Draft visible to owner",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/mine"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Draft visible to owner\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.some(c => c._id === get(\"id\")), \"Missing character\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schedule activation",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"active\",\n  \"activationDate\": \"2099-01-01\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Schedule activation\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scheduled hidden from list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Scheduled hidden from list\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(!data.some(c => c._id === get(\"id\")), \"Character should be hidden\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scheduled hidden from detail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/public/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Scheduled hidden from detail\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 404, \"Expected HTTP 404, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scheduled visible to owner",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/mine"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Scheduled visible to owner\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.some(c => c._id === get(\"id\")), \"Missing character\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activate now",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"activationDate\": \"2020-01-01T00:00:00.000Z\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Activate now\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Visible after activation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/public/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Visible after activation\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retire character",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}/retire"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Retire character\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.status === \"retired\", \"Expected retired\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repeat retirement",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}/retire"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Repeat retirement\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.history.length === 5, \"Duplicate history\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retired hidden from list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Retired hidden from list\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(!data.some(c => c._id === get(\"id\")), \"Character should be hidden\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retired hidden from detail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/public/{{id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Retired hidden from detail\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 404, \"Expected HTTP 404, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retired visible to owner",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenA}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/mine"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Retired visible to owner\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.some(c => c._id === get(\"id\")), \"Missing character\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read history as second user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenB}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/characters/{{id}}/history"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read history as second user\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  check(data.length === 5 && data[0].description === \"Character retired\" && data[4].description === \"Character created\", \"Unexpected history\"); ",
+              "  check(data.every((e,i) => e.actorUsername === \"Mage\" + get(\"run\") && (!i || data[i-1].occurredAt >= e.occurredAt)), \"Wrong author or order\");",
+              "  check(data[3].description.includes(\"biography\") && data[3].description.includes(\"status\"), \"Missing edit detail\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "History requires sign-in",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/characters/{{id}}/history"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"History requires sign-in\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 401, \"Expected HTTP 401, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign out",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/auth/signout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sign out\", function () {",
+              "  const data = pm.response.json();",
+              "  const get = key => pm.collectionVariables.get(key);",
+              "  const set = (key, value) => pm.collectionVariables.set(key, value);",
+              "  const check = (ok, message) => { if (!ok) throw new Error(message); };",
+              "  check(pm.response.code === 200, \"Expected HTTP 200, got \" + pm.response.code);",
+              "  ",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+
