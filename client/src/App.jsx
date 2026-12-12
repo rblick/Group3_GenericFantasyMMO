@@ -1,23 +1,18 @@
 // Generic Fantasy MMO | Group 3 | App | Student IDs pending confirmation
 import { useState } from "react";
-import { BrowserRouter, NavLink, Navigate, Outlet, Route, Routes, useParams } from "react-router-dom";
+import { BrowserRouter, NavLink, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { useSession } from "./auth.js";
 import { logout } from "./api.js";
 import Signin from "./pages/Signin.jsx";
 import Signup from "./pages/Signup.jsx";
 import Profile from "./pages/Profile.jsx";
 import CreateCharacter from "./pages/CreateCharacter.jsx";
+import Directory from "./pages/Directory.jsx";
+import CharacterDetail from "./pages/CharacterDetail.jsx";
+import MyCharacters from "./pages/MyCharacters.jsx";
+import EditCharacter from "./pages/EditCharacter.jsx";
+import CharacterHistory from "./pages/CharacterHistory.jsx";
 import "./styles/App.css";
-
-// Discover the other teams' pages as their commits arrive.
-const pages = import.meta.glob("./pages/*.jsx", { eager: true });
-
-function CharacterPage({ name }) {
-  const { id } = useParams();
-  const Page = pages["./pages/" + name + ".jsx"]?.default;
-  if (!Page) return <p role="status">This page is awaiting integration.</p>;
-  return <Page key={id} />;
-}
 
 function Navigation() {
   const session = useSession();
@@ -61,16 +56,16 @@ export default function App() {
       <div className="container py-5">
         <Routes>
           <Route path="/" element={<Navigate to="/characters" replace />} />
-          <Route path="/characters" element={<CharacterPage name="Directory" />} />
-          <Route path="/characters/:id" element={<CharacterPage name="CharacterDetail" />} />
+          <Route path="/characters" element={<Directory />} />
+          <Route path="/characters/:id" element={<CharacterDetail />} />
           <Route path="/signin" element={<main className="panel narrow"><Signin /></main>} />
           <Route path="/signup" element={<Signup />} />
           <Route element={<Protected />}>
             <Route path="/profile" element={<Profile />} />
-            <Route path="/my-characters" element={<CharacterPage name="MyCharacters" />} />
+            <Route path="/my-characters" element={<MyCharacters />} />
             <Route path="/characters/new" element={<CreateCharacter />} />
-            <Route path="/characters/:id/edit" element={<CharacterPage name="EditCharacter" />} />
-            <Route path="/characters/:id/history" element={<CharacterPage name="CharacterHistory" />} />
+            <Route path="/characters/:id/edit" element={<EditCharacter />} />
+            <Route path="/characters/:id/history" element={<CharacterHistory />} />
           </Route>
           <Route path="*" element={<main><h1>Page not found</h1><NavLink to="/characters">Return to directory</NavLink></main>} />
         </Routes>

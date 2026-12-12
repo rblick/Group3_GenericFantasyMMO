@@ -13,10 +13,12 @@ export default function CharacterDetail() {
   // Always use the public projection, even for signed-in owners.
   useEffect(() => {
     let current = true;
+    setError("");
+    setCharacter(null);
     api("/api/characters/public/" + id)
       .then(data => { if (current) setCharacter(data); })
       .catch(err => {
-        if (current) setError(err.message === "Character not found" ? "Character unavailable" : err.message);
+        if (current) setError(err.status === 404 ? "Character unavailable" : err.message);
       });
     return () => { current = false; };
   }, [id]);

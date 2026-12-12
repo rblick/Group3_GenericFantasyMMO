@@ -26,7 +26,9 @@ export async function api(path, { method = "GET", body, auth = false } = {}) {
   if (response.status === 204) return null;
   const data = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error(data?.error || data?.message || `Request failed (${response.status}).`);
+    const error = new Error(data?.error || data?.message || `Request failed (${response.status}).`);
+    error.status = response.status;
+    throw error;
   }
   if (!data) throw new Error("Unexpected server response. Check the API address.");
   return data;

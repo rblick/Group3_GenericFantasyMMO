@@ -11,6 +11,8 @@ export default function CharacterHistory() {
   // The protected endpoint returns newest first for any signed-in account.
   useEffect(() => {
     let current = true;
+    setError("");
+    setEntries(null);
     apiRequest("/api/characters/" + id + "/history")
       .then(data => { if (current) setEntries(data); })
       .catch(err => {
