@@ -20,3 +20,7 @@ Deploy the backend from the repository root with npm ci and npm start. Configure
 ## Development credits
 
 Group 3 used the supplied Part 1 project and the React/Vite starter. OpenAI Codex (https://openai.com/codex/) assisted with implementation, integration, documentation and local testing, including the account and character pages, API integration and release changes. Dependency names and versions are recorded in the package files.
+
+## Render links
+Live backend: https://group3-genericfantasy-api.onrender.com/
+Live frontend: https://group3-genericfantasy.onrender.com/
